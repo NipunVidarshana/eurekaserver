@@ -112,40 +112,32 @@ spring:
               filters:
                 - StripPrefix=2
 
-            # ----------- Building Management
-            - id: nfams-building-management
-              uri: lb://CGO-BUILDINGMANAGEMENT
-              predicates:
-                - Path=/builing-asset/**
-              filters:
-                - StripPrefix=1
-
-            # ----------- Structure Management
+            # ----------- Structure/land/building Management
             - id: structure-basic-cgo-service
               uri: lb://CGO-STRUCTUREMANAGEMENTBASICDATA
               predicates:
-                - Path=/cgostructurebasic/**
+                - Path=/cgobasic/**
               filters:
                 - StripPrefix=1
 
             - id: sincode-cgo-service
               uri: lb://CGO-STRUCTUREMANAGEMENTSINCODEMANAGEMENT
               predicates:
-                - Path=/cgosincode/**
+                - Path=/cgostructuresincode/**
               filters:
                 - StripPrefix=1
 
             - id: constructioncomplete-cgo-service
               uri: lb://CGO-STRUCTUREMANAGEMENTCONSTRUCTIONCOMPLETE
               predicates:
-                - Path=/cgoconstructioncomplete/**
+                - Path=/cgostructureconstructioncomplete/**
               filters:
                 - StripPrefix=1
 
             - id: constructionnotcomplete-cgo-service
               uri: lb://CGO-STRUCTUREMANAGEMENTCONSTRUCTIONNOTCOMPLETE
               predicates:
-                - Path=/cgoconstructionnotcomplete/**
+                - Path=/cgostructureconstructionnotcomplete/**
               filters:
                 - StripPrefix=1
 
