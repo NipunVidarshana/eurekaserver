@@ -141,6 +141,49 @@ spring:
               filters:
                 - StripPrefix=1
 
+            # Reserved for Inventory Management System
+            - id: user-management-auth
+              uri: lb://MOF-INVENTORY-USER-MANAGEMENT
+              predicates:
+                - Path=/inventory/api/admin/**
+              filters:
+                - StripPrefix=3
+
+            - id: inventory-module
+              uri: lb://MOF-INVENTORY-MODULE
+              predicates:
+                - Path=/inventory/management/**
+              filters:
+                - StripPrefix=2
+
+            - id: notification-module
+              uri: lb://MOF-INVENTORY-NOTIFICATION-MODULE
+              predicates:
+                - Path=/inventory/notification/**
+              filters:
+                - StripPrefix=2
+
+            - id: transfer-module
+              uri: lb://MOF-INVENTORY-TRANSFER-MODULE
+              predicates:
+                - Path=/inventory/transfer/**
+              filters:
+                - StripPrefix=2
+
+            - id: disposal-module
+              uri: lb://MOF-INVENTORY-DISPOSAL-MODULE
+              predicates:
+                - Path=/inventory/disposal/**
+              filters:
+                - StripPrefix=2
+
+            - id: report-module
+              uri: lb://MOF-INVENTORY-REPORT-MODULE
+              predicates:
+                - Path=/inventory/report/**
+              filters:
+                - StripPrefix=2
+
       discovery:
         locator:
           enabled: true
