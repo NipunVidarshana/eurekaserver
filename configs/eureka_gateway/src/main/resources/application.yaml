@@ -184,6 +184,14 @@ spring:
               filters:
                 - StripPrefix=2
 
+            # Reserved for ticket management system(LAN only) - PC to hardware team
+            - id: mof-ticket-management
+              uri: lb://MOF-TMS-TICKET_MANAGEMENT
+              predicates:
+                - Path=/mof-ticket-management/**
+              filters:
+                - StripPrefix=1
+
       discovery:
         locator:
           enabled: true
